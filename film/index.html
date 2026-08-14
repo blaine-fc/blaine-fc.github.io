@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Pot Display</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #4e2ec3;
+            color: white;
+            /* color: #f1e8cb; */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .row {
+            display: flex;
+        }
+
+        .upper {
+            flex-direction: column;
+            align-items: center;
+            font-size: 40vh;
+        }
+
+        .upper .title {
+            font-size: 14vh;
+        }
+
+        .bottom {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: end;
+            font-size: 2vh;
+        }
+
+        .logos {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-container {
+            width: 25vh;
+            height: 10vh;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .image-container:has(img[src=""]) {
+            display: none;
+        }
+
+        .powered-by {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .qr-code {
+            display: flex;
+            flex-direction: column;
+            height: 25vh;
+            width: 25vh;
+            justify-content: center;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row upper">
+            <div class="title">50/50 Pot Size</div>
+            <div id="pot-amount">Loading...</div>
+        </div>
+        <div class="row bottom">
+            <div class="logos">
+                <div class="image-container" style="height: 10vh;text-align: center;">
+                    <img src="Winnipeg-Film-Group.svg" alt="" style="max-height: 99%;" />
+                </div>
+                <div class="image-container">
+                    <img src="FC_stacked_groundwork.svg" alt="Funding Change" />
+                </div>
+            </div>
+            <div class="powered-by">
+                <span>Powered by Funding Change</span>
+                <span>LGCA-8185-RF-52015</span>
+            </div>
+            <div class="qr-code">
+                <p>Scan to Support!</p>
+                <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" 
+                    viewBox="0 0 1160 1160" enable-background="new 0 0 1160 1160" xml:space="preserve">
+                    <rect x="0" y="0" width="1160" height="1160" fill="rgb(255,255,255)" />
+                    <g transform="translate(80,80)">
+                        <g transform="translate(400,0) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,0) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,0) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,0) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,40) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,40) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,40) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,40) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,40) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,80) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,80) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,80) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,80) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,120) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,120) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,120) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,120) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,120) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,160) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,160) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,160) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,160) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,160) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,160) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,200) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,200) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,200) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,200) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,200) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,240) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,240) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,240) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,240) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,240) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,280) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,280) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,280) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,280) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,280) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,280) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,280) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(0,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(80,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(120,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(160,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(200,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(240,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,320) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(80,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(120,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(280,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,360) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(240,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,400) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(40,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(120,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(160,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(280,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(680,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,440) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(120,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(240,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(280,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(680,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,480) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(0,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(40,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(80,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(200,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(280,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,520) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(0,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(120,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(160,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(240,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(280,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(680,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,560) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(0,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(160,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(200,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(280,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,600) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(0,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(80,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(120,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(240,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(280,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(680,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,640) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,680) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,720) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,760) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(680,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,800) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(680,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,840) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(400,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,880) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(600,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(640,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(680,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(720,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,920) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(320,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(360,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(440,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(480,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(520,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(560,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(760,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(840,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(880,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(920,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(960,960) scale(0.4,0.4)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(0,0) scale(2.8, 2.8)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <g>
+                                    <rect x="15" y="15" style="fill:none;" width="70" height="70" />
+                                    <path d="M85,0H15H0v15v70v15h15h70h15V85V15V0H85z M85,85H15V15h70V85z" />
+                                </g>
+                            </g>
+                        </g>
+                        <g transform="translate(720,0) scale(2.8, 2.8)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <g>
+                                    <rect x="15" y="15" style="fill:none;" width="70" height="70" />
+                                    <path d="M85,0H15H0v15v70v15h15h70h15V85V15V0H85z M85,85H15V15h70V85z" />
+                                </g>
+                            </g>
+                        </g>
+                        <g transform="translate(0,720) scale(2.8, 2.8)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <g>
+                                    <rect x="15" y="15" style="fill:none;" width="70" height="70" />
+                                    <path d="M85,0H15H0v15v70v15h15h70h15V85V15V0H85z M85,85H15V15h70V85z" />
+                                </g>
+                            </g>
+                        </g>
+                        <g transform="translate(80,80) scale(1.2, 1.2)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(800,80) scale(1.2, 1.2)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                        <g transform="translate(80,800) scale(1.2, 1.2)">
+                            <g transform="" style="fill: rgb(0, 0, 0);">
+                                <rect width="100" height="100" />
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updatePotAmount() {
+            fetch('https://raffle.link/film/raffle/current/pot.json')
+                .then(response => response.json())
+                .then(data => {
+                    const formattedAmount = data.raffle.potSize.formatted; // Use the formatted property
+                    const withoutCents = formattedAmount.replace(/\..*/g, ''); // Remove .00 at the end
+                    document.getElementById('pot-amount').textContent = `${withoutCents}`;
+                })
+                .catch(error => {
+                    console.error('Error fetching data: ', error);
+                });
+        }
+
+        // Initial update
+        updatePotAmount();
+
+        // Periodically refresh every 5 seconds
+        setInterval(updatePotAmount, 5000);
+    </script>
+</body>
+
+</html>
